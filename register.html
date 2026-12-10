@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register · TechFest 2027</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <script src="config.js"></script>
+  <script src="umami-loader.js"></script>
+</head>
+<body>
+  <div id="setup-banner" hidden>Umami isn't connected yet. Edit <code>config.js</code> with your Umami URL and Website ID.</div>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="index.html">🚀 <span>TechFest 2027</span></a>
+      <nav><a href="index.html">← Back to event</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Register for TechFest 2027</h2>
+      <p class="lead">Takes 30 seconds. This is a demo, so nothing is actually submitted.</p>
+      <form id="reg">
+        <div><label for="name">Full name</label><input id="name" required></div>
+        <div><label for="email">Email</label><input id="email" type="email" required></div>
+        <div><label for="school">School</label><input id="school" required></div>
+        <div><label for="year">Year level</label>
+          <select id="year"><option value="1st">1st year</option><option value="2nd">2nd year</option><option value="3rd">3rd year</option><option value="4th">4th year</option><option value="5th">5th year</option></select>
+        </div>
+        <div><label for="tier">Pass</label>
+          <select id="tier"><option value="student">Student (Free)</option><option value="workshop-plus">Workshop+ (₱350)</option><option value="professional">Professional (₱900)</option></select>
+        </div>
+        <button class="btn" type="submit">Complete registration</button>
+      </form>
+      <div class="notice" id="done" hidden>
+        <h3 style="margin:0 0 6px">🎉 You're registered!</h3>
+        <p style="margin:0">See you on February 20. (Demo only, no data was sent anywhere except an anonymous Umami event.)</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>TechFest 2027 is a fictional event, made to demo Umami web analytics.</footer>
+
+  <script>
+    var tier = new URLSearchParams(location.search).get("tier");
+    if (tier) document.getElementById("tier").value = tier;
+
+    document.getElementById("reg").addEventListener("submit", function (e) {
+      e.preventDefault();
+      // Only the pass and year level are sent to Umami: never names or emails.
+      if (window.umami) window.umami.track("registration-complete", {
+        tier: document.getElementById("tier").value,
+        year: document.getElementById("year").value
+      });
+      this.hidden = true;
+      document.getElementById("done").hidden = false;
+    });
+  </script>
+</body>
+</html>
